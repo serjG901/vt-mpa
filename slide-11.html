@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSS Справочник - View Transition</title>
+    <style>
+      :root {
+        --bg: #121212;
+        --text: #ffffff;
+        --accent: #f1fa8c;
+      }
+      @view-transition {
+        navigation: auto;
+      }
+
+      body {
+        margin: 0;
+        padding: 4rem;
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+      }
+
+      .code-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      pre {
+        background: #1e1e1e;
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid #333;
+        overflow-x: auto;
+        color: #bd93f9;
+      }
+
+      .highlight {
+        color: var(--accent);
+      }
+
+      .demo-element {
+        width: 100px;
+        height: 100px;
+        background: var(--accent);
+        view-transition-name: demo-box;
+        margin: 2rem auto;
+        border-radius: 10px;
+      }
+
+      /* ПРИМЕР КАСТОМИЗАЦИИ: Элемент будет вращаться при переходе */
+      ::view-transition-old(demo-box) {
+        animation: 0.5s ease-out both rotate-out;
+      }
+      ::view-transition-new(demo-box) {
+        animation: 0.5s ease-in both rotate-in;
+      }
+
+      @keyframes rotate-out {
+        from {
+          transform: rotate(0);
+        }
+        to {
+          transform: rotate(-90deg);
+          opacity: 0;
+        }
+      }
+      @keyframes rotate-in {
+        from {
+          transform: rotate(90deg);
+          opacity: 0;
+        }
+        to {
+          transform: rotate(0);
+        }
+      }
+
+      .slide-counter {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        font-family: "Fira Code", monospace;
+        font-size: 1rem;
+        color: #475569;
+        background: rgba(30, 41, 59, 0.5);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      /* Общий стиль кнопок для всех слайдов */
+
+      .btn {
+        padding: 0.8rem 1.5rem;
+        color: #888;
+        text-decoration: none;
+        border: 1px solid #333;
+        border-radius: 8px;
+      }
+
+      .nav-footer {
+        position: fixed;
+        bottom: 2rem;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      .btn-nav {
+        padding: 0.8rem 1.8rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        border: 1px solid #334155;
+        color: #94a3b8;
+      }
+
+      .btn-nav:hover {
+        border-color: var(--accent);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .btn-primary {
+        border-color: var(--accent);
+        color: var(--text);
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Кастомизация скриншотов</h1>
+
+    <div class="code-grid">
+      <div>
+        <h3>::view-transition-old(name)</h3>
+        <p>Стили для «старого» состояния (скриншот уходящей страницы).</p>
+        <pre><code>::view-transition-old(box) {
+  <span class="highlight">animation: fade-out 1s;</span>
+  <span class="highlight">mix-blend-mode: plus-lighter;</span>
+}</code></pre>
+      </div>
+      <div>
+        <h3>::view-transition-new(name)</h3>
+        <p>Стили для «нового» состояния (скриншот приходящей страницы).</p>
+        <pre><code>::view-transition-new(box) {
+  <span class="highlight">animation: slide-in 1s;</span>
+  <span class="highlight">outline: 2px solid gold;</span>
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="demo-element"></div>
+
+    <div class="nav" style="margin-top: 2rem; display: flex; gap: 1rem">
+      <a href="slide-10.html" class="btn">← Назад</a>
+      <a
+        href="slide-12.html"
+        class="btn"
+        style="color: var(--accent); border: 1px solid var(--accent)"
+        >Разбор JS API →</a
+      >
+    </div>
+    <div class="slide-counter">11 / 14</div>
+  </body>
+</html>

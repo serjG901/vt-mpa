@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Минусы и Подводные камни</title>
+    <style>
+      :root {
+        --bg: #121212;
+        --text: #ffffff;
+        --accent: #ff5555; /* Красный для предупреждений */
+      }
+      @view-transition {
+        navigation: auto;
+      }
+
+      body {
+        margin: 0;
+        padding: 4rem;
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      h2 {
+        font-size: 3rem;
+        color: var(--accent);
+        margin-bottom: 2rem;
+      }
+
+      .warning-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-top: 2rem;
+      }
+
+      .card {
+        background: #1e1e1e;
+        padding: 2rem;
+        border-radius: 16px;
+        border-left: 5px solid var(--accent);
+      }
+
+      h3 {
+        margin-top: 0;
+        color: var(--accent);
+      }
+
+      ul {
+        padding-left: 1.2rem;
+      }
+      li {
+        margin-bottom: 0.8rem;
+      }
+
+      .footer-note {
+        margin-top: 4rem;
+        text-align: center;
+        font-style: italic;
+        color: #888;
+      }
+
+      .nav {
+        margin-top: 2rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+      }
+      .btn {
+        padding: 0.8rem 1.5rem;
+        color: #888;
+        text-decoration: none;
+        border: 1px solid #333;
+        border-radius: 8px;
+      }
+
+      .slide-counter {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        font-family: "Fira Code", monospace;
+        font-size: 1rem;
+        color: #475569;
+        background: rgba(30, 41, 59, 0.5);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      /* Общий стиль кнопок для всех слайдов */
+      .nav-footer {
+        position: fixed;
+        bottom: 2rem;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      .btn-nav {
+        padding: 0.8rem 1.8rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        border: 1px solid #334155;
+        color: #94a3b8;
+      }
+
+      .btn-nav:hover {
+        border-color: var(--accent);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .btn-primary {
+        border-color: var(--accent);
+        color: var(--text);
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Отрезвляющая реальность</h2>
+
+    <div class="warning-grid">
+      <div class="card">
+        <h3>🛸 Технические лимиты</h3>
+        <ul>
+          <li>
+            <b>GPU & Память:</b> Браузер делает скриншоты в высоком разрешении.
+            Слишком много слоев или огромные страницы могут «съесть»
+            видеопамять.
+          </li>
+          <li>
+            <b>Растровые артефакты:</b> Во время анимации вы видите картинку, а
+            не живой текст. При сильном увеличении может быть видна
+            пикселизация.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🧠 Ответственность</h3>
+        <ul>
+          <li>
+            <b>Визуальные баги:</b> Если на новой странице элемент не появился
+            (например, из-за ошибки в API), старый скриншот просто «исчезнет» в
+            никуда.
+          </li>
+          <li>
+            <b>Имена уникальны:</b> Забыли сделать
+            <code>view-transition-name</code> уникальным? Анимация просто не
+            запустится.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>♿ Доступность (A11y)</h3>
+        <ul>
+          <li>
+            <b>Укачивание:</b> Слишком активные перемещения могут вызвать
+            дискомфорт. Обязательно проверяйте
+            <code>prefers-reduced-motion</code>.
+          </li>
+          <li>
+            <b>Фокус:</b> Нужно следить, чтобы фокус клавиатуры переходил на
+            нужный элемент после анимации.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>⏳ Состояние (State)</h3>
+        <ul>
+          <li>
+            <b>Интерактивность:</b> Пока идет анимация, элементы на странице по
+            сути являются «картинками» и не реагируют на клики.
+          </li>
+          <li>
+            <b>Сложные переходы:</b> В MPA трудно передать состояние скролла или
+            фокуса без костылей.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      «С большой силой приходит большая ответственность за FPS»
+    </div>
+
+    <div class="nav">
+      <a href="spa-demo.html" class="btn">← К демо</a>
+      <a href="index.html" class="btn" style="border-color: #555">В начало</a>
+    </div>
+
+    <div class="nav">
+      <a href="spa-demo.html" class="btn">← К демо</a>
+      <a
+        href="final.html"
+        class="btn"
+        style="
+          border-color: var(--accent);
+          color: var(--accent);
+          font-weight: bold;
+        "
+        >ЗАВЕРШИТЬ →</a
+      >
+    </div>
+    <div class="slide-counter">14 / 14</div>
+  </body>
+</html>

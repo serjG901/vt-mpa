@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Сложные переходы - View Transition API</title>
+    <style>
+      :root {
+        --bg: #121212;
+        --text: #ffffff;
+        --accent: #bd93f9;
+      }
+
+      @view-transition {
+        navigation: auto;
+      }
+
+      /* Замедляем, чтобы рассмотреть детали */
+      ::view-transition-group(*) {
+        animation-duration: 0.8s;
+      }
+
+      body {
+        margin: 0;
+        padding: 4rem;
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+      }
+
+      /* 1. Элемент, который ОСТАЕТСЯ (Static) */
+      /* Если мы НЕ даем ему имя, он просто затухает/появляется (cross-fade) */
+      header {
+        border-bottom: 1px solid #333;
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+        /* view-transition-name: header; <-- Если раскомментировать, он будет стоять "намертво" */
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 2rem;
+      }
+
+      /* 2. Элемент, который ПЕРЕЛЕТАЕТ (Transition) */
+      .sidebar-box {
+        width: 100%;
+        height: 200px;
+        background: var(--accent);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: #000;
+        /* Имя для "умного" перемещения */
+        view-transition-name: sidebar-card;
+      }
+
+      .content-area {
+        font-size: 1.2rem;
+        line-height: 1.6;
+      }
+
+      code {
+        color: #f1fa8c;
+        background: #282a36;
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+      }
+
+      .nav {
+        margin-top: 3rem;
+        display: flex;
+        gap: 1rem;
+      }
+      .btn {
+        padding: 0.8rem 1.5rem;
+        color: #888;
+        text-decoration: none;
+        border: 1px solid #333;
+        border-radius: 8px;
+      }
+
+      .slide-counter {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        font-family: "Fira Code", monospace;
+        font-size: 1rem;
+        color: #475569;
+        background: rgba(30, 41, 59, 0.5);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      /* Общий стиль кнопок для всех слайдов */
+      .nav-footer {
+        position: fixed;
+        bottom: 2rem;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      .btn-nav {
+        padding: 0.8rem 1.8rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        border: 1px solid #334155;
+        color: #94a3b8;
+      }
+
+      .btn-nav:hover {
+        border-color: var(--accent);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .btn-primary {
+        border-color: var(--accent);
+        color: var(--text);
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Множественные имена (MPA)</h1>
+    </header>
+
+    <div class="layout">
+      <div class="sidebar">
+        <div class="sidebar-box">БОКС СЛЕВА</div>
+      </div>
+
+      <div class="content-area">
+        <p>На этом слайде бокс имеет имя <code>sidebar-card</code>.</p>
+        <p>
+          На следующем слайде этот же бокс переместится вправо и станет шире.
+        </p>
+        <p>
+          <b>Важно:</b> заголовок сверху НЕ имеет имени, поэтому он будет просто
+          плавно заменяться через Cross-fade.
+        </p>
+      </div>
+    </div>
+
+    <div class="nav">
+      <a href="slide-6.html" class="btn">← Назад</a>
+      <a
+        href="slide-8.html"
+        class="btn"
+        style="border-color: var(--accent); color: white"
+        >Запустить рокировку →</a
+      >
+    </div>
+    <div class="slide-counter">7 / 14</div>
+  </body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Финал - View Transition API</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --text: #f8fafc;
+        --accent: #38bdf8;
+      }
+
+      /* Плавное появление финального слайда */
+      @view-transition {
+        navigation: auto;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .final-card {
+        text-align: center;
+        view-transition-name: final-container;
+      }
+
+      h1 {
+        font-size: 5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(90deg, #38bdf8, #818cf8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .sub-text {
+        font-size: 1.5rem;
+        color: #94a3b8;
+        margin-bottom: 3rem;
+      }
+
+      .qr-wrapper {
+        background: white;
+        padding: 2rem;
+        border-radius: 24px;
+        display: inline-block;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .qr-wrapper:hover {
+        transform: scale(1.05);
+      }
+
+      .qr-code {
+        width: 200px;
+        height: 200px;
+        display: block;
+      }
+
+      .github-link {
+        margin-top: 1.5rem;
+        font-family: "Fira Code", monospace;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 1.1rem;
+        display: block;
+      }
+
+      .author-final {
+        margin-top: 4rem;
+        font-size: 1.2rem;
+        color: #64748b;
+      }
+
+      .nav-back {
+        position: absolute;
+        bottom: 2rem;
+        left: 2rem;
+        color: #475569;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      .slide-counter {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        font-family: "Fira Code", monospace;
+        font-size: 1rem;
+        color: #475569;
+        background: rgba(30, 41, 59, 0.5);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      /* Общий стиль кнопок для всех слайдов */
+      .nav-footer {
+        position: fixed;
+        bottom: 2rem;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      .btn-nav {
+        padding: 0.8rem 1.8rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        border: 1px solid #334155;
+        color: #94a3b8;
+      }
+
+      .btn-nav:hover {
+        border-color: var(--accent);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .btn-primary {
+        border-color: var(--accent);
+        color: var(--text);
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <a href="conclusion.html" class="nav-back">← Назад к итогам</a>
+
+    <div class="final-card">
+      <h1>Спасибо за внимание!</h1>
+      <p class="sub-text">Будущее веба уже здесь. Попробуйте сами!</p>
+
+      <div class="qr-wrapper">
+        <!-- Замени URL на ссылку своего репозитория -->
+        <img class="qr-code" src="https://googleapis.com" alt="QR Code" />
+      </div>
+
+      <a href="https://github.com" class="github-link"> ://github.com </a>
+
+      <div class="author-final">Криводубский Сергей • 2024</div>
+    </div>
+  </body>
+</html>

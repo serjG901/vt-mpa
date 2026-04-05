@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Демонстрация - View Transition API</title>
+    <style>
+      :root {
+        --bg: #121212;
+        --text: #ffffff;
+        --box-orange: #ff9f43;
+      }
+
+      /* МАГИЯ ВКЛЮЧЕНА */
+      @view-transition {
+        navigation: auto;
+      }
+
+      body {
+        margin: 0;
+        padding: 4rem;
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        max-width: 800px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end; /* Контент ПРАВА */
+        text-align: right;
+      }
+
+      h2 {
+        font-size: 3rem;
+        color: var(--box-orange);
+        margin-bottom: 2rem;
+      }
+
+      .magic-box {
+        width: 120px;
+        height: 120px;
+        background: var(--box-orange);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        border-radius: 12px;
+        /* ТО ЖЕ САМОЕ ИМЯ */
+        view-transition-name: simple-box;
+      }
+
+      .nav {
+        margin-top: 4rem;
+        display: flex;
+        gap: 2rem;
+      }
+      .btn {
+        padding: 1rem 2rem;
+        color: #888;
+        text-decoration: none;
+        border: 1px solid #333;
+        border-radius: 8px;
+      }
+
+      .slide-counter {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        font-family: "Fira Code", monospace;
+        font-size: 1rem;
+        color: #475569;
+        background: rgba(30, 41, 59, 0.5);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      /* Общий стиль кнопок для всех слайдов */
+      .nav-footer {
+        position: fixed;
+        bottom: 2rem;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      .btn-nav {
+        padding: 0.8rem 1.8rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        border: 1px solid #334155;
+        color: #94a3b8;
+      }
+
+      .btn-nav:hover {
+        border-color: var(--accent);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .btn-primary {
+        border-color: var(--accent);
+        color: var(--text);
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Он переехал плавно!</h2>
+      <p style="font-size: 1.5rem; color: #ccc">
+        Тот же бокс, другое место, другой цвет.
+      </p>
+
+      <div class="magic-box">BOX ПРАВА</div>
+
+      <div class="nav">
+        <a href="slide-4.html" class="btn">← Назад</a>
+        <a href="slide-6.html" class="btn">Дальше →</a>
+      </div>
+    </div>
+    <div class="slide-counter">5 / 14</div>
+  </body>
+</html>

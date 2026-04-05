@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Доклад: View Transition Web API</title>
+    <style>
+      :root {
+        --bg: #121212;
+        --text: #ffffff;
+        --accent: #007bff;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .content {
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        letter-spacing: -1px;
+      }
+
+      .author {
+        font-size: 1.5rem;
+        color: #888;
+        margin-bottom: 3rem;
+      }
+
+      .btn {
+        padding: 1rem 2rem;
+        font-size: 1.2rem;
+        color: var(--text);
+        background: transparent;
+        border: 1px solid #444;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: border-color 0.3s;
+      }
+
+      .btn:hover {
+        border-color: var(--accent);
+      }
+
+      .slide-counter {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        font-family: "Fira Code", monospace;
+        font-size: 1rem;
+        color: #475569;
+        background: rgba(30, 41, 59, 0.5);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        backdrop-filter: blur(5px);
+      }
+
+      /* Общий стиль кнопок для всех слайдов */
+      .nav-footer {
+        position: fixed;
+        bottom: 2rem;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      .btn-nav {
+        padding: 0.8rem 1.8rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        border: 1px solid #334155;
+        color: #94a3b8;
+      }
+
+      .btn-nav:hover {
+        border-color: var(--accent);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .btn-primary {
+        border-color: var(--accent);
+        color: var(--text);
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+      }
+
+      /* Здесь намеренно НЕТ @view-transition */
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      <h1>View Transition Web API</h1>
+      <div class="author">Автор: Криводубский Сергей</div>
+      <!-- Ссылка на следующий слайд -->
+      <a href="slide-2.html" class="btn">Начать презентацию →</a>
+    </div>
+  </body>
+</html>
