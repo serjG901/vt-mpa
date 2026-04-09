@@ -1,0 +1,101 @@
+/* Базовые стили */
+@view-transition {
+  navigation: auto;
+}
+
+/* 2. Увеличиваем длительность для ВСЕХ элементов перехода */
+::view-transition-group(*) {
+  animation-duration: 2s; /* Поставьте здесь нужное время, например 2s для медленного теста */
+  animation-timing-function: ease-in-out;
+}
+
+/* 3. Если нужно замедлить именно исчезновение старого и появление нового кадра */
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.8s;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  line-height: 1.5;
+  background: #f0f2f5;
+}
+
+header {
+  background: #6200ee;
+  color: white;
+  padding: 1rem;
+  view-transition-name: main-header; /* Имя для анимации хидера */
+}
+
+.container {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Стили списка */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.card {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.card-img {
+  width: 120px;
+  height: 120px;
+  background: #ddd;
+  flex-shrink: 0;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+/* Стили детальной страницы */
+.detail-view .card-img {
+  width: 100%;
+  height: 300px;
+}
+
+.detail-view .card-content {
+  background: #6200ee;
+  color: white;
+  width: 100%;
+}
+
+/* Настройка View Transitions */
+/* Каждой карточке нужно уникальное имя на главной, 
+   но на странице детализации оно должно совпадать с 'active' элементом */
+.card-1 .card-img {
+  view-transition-name: img-1;
+}
+.card-2 .card-img {
+  view-transition-name: img-2;
+}
+.card-3 .card-img {
+  view-transition-name: img-3;
+}
+.card-4 .card-img {
+  view-transition-name: img-4;
+}
+
+/* На детальной странице активная картинка всегда имеет имя img-X,
+   а заголовок карточки заменяет хидер */
+.active-img {
+  view-transition-name: active-image;
+}
+.active-title {
+  view-transition-name: main-header;
+}
